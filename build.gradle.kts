@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    `maven-publish`
 }
 
 group = "xland.mcmodbridge"
@@ -10,4 +11,16 @@ tasks.withType<JavaCompile> {
     // Fabric uses 1.8
     sourceCompatibility = "1.8"
     targetCompatibility = "1.8"
+}
+
+publishing {
+    repositories {
+        mavenLocal()
+    }
+
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+        }
+    }
 }
